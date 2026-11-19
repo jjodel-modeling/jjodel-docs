@@ -4,6 +4,14 @@ Newest-first per day: a new entry goes right under this line. Never append at th
 Log locale di questo repo, distinto da `docs/claude-code-log.md` di `jjodel` (E1 del
 2026-09-03 14:55: la traccia harness di `jjodel-docs` resta in `jjodel-docs`).
 
+## 2026-11-19: docs(#221): JjEL reference e spiegazione delle regole di validazione
+
+**Prompt**: sistemare la documentazione di JjEL come da issue jjodel-frontend #221 («Enhance JjEL documentation + Validation rules explanations», solo titolo)
+**File toccati**: src/content/docs/languages/jjel.md, src/content/docs/user-guide/validation.md, docs/claude-code-log.md
+**Esito**: ✅ completato su `main`; build exit 0 (solo i warning preesistenti di evidenziazione jjel/jjtl/jjscript)
+**Note**: errori corretti: commenti `//` (non parsano, solo `--`), `subClasses` (si chiama `subclasses`), campi inesistenti (`isPublic`, `salary`), regola d'esempio `self.name.isNotBlank` non valutabile su ogni istanza (serve `()`). Aggiunti: navigazione del modello (instances/allInstances, parent, instanceOf, identità di `==`, `is` con ereditarietà), forall a più variabili, all/any/none/count, catalogo di pattern di regole, cause del «not evaluable». Ogni esempio eseguito con una sonda vitest temporanea sul valutatore JjEL e di validazione di jjodel-frontend (staging a88f43556), poi rimossa
+**Nome del documento prompt**: — (utente in chat)
+
 ## 2026-11-02 22:21: docs: Jjodie panel, Refactorings e Templates nella 3.1
 
 **Prompt**: elencare esattamente cosa c'e' di nuovo in 3.1
