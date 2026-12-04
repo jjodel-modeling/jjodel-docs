@@ -5,6 +5,67 @@ sidebar:
   order: 2
 ---
 
+## v3.2, December 2026
+
+Jjodel 3.2 was released on 4 December 2026 and is live at [app.jjodel.io](https://app.jjodel.io). A model now opens as text beside its diagram, code can be generated from templates over a metamodel, and editors sit side by side in groups.
+
+Projects: 3.2 saves in format 2.231 and opens projects saved by 3.0 and 3.1. An older save is migrated when you open it. A project saved by 3.2 cannot be opened by an earlier version.
+
+**Models as text**
+
+- A model also opens as text, in a syntax derived from its metamodel and named after the language. The Text tab sits beside the canvas, and selection follows between the two; a click on a generated span reveals where it comes from.
+- Edit the text and the model follows: the edit is compared with the model and applied, moves and reorders included. When objects are renamed or reordered, a confirm panel lists the planned pairings before anything is written.
+- The Text tab has completion, a hover card that can be pinned, outline and breadcrumb, rename, Format Document and Format Selection, and quick fixes for a misspelled keyword or an unknown reference. Validation and conformance problems show as markers, and JjEL inside the text is highlighted, checked and completed.
+- Syntax styles: C-like or Pascal/Ada, indentation, and keyword overrides per token and per block, in a Syntax form or in EBNF. Expressions can be written with operators.
+- A model's text can be exported and imported as a file. Object ids travel as comments, so an imported text matches the objects it came from.
+- Text and code generation are on by default in Advanced mode; Settings › Advanced turns them off.
+
+**Code generation**
+
+- Templates over a metamodel, with bodies written as text with `${...}` holes or as JjEL expressions. The Code panel opens on a metamodel too, generating over a conforming model you choose, and a Template Editor tab offers live preview and completion.
+- The generated JavaScript runs in the browser in a locked-down worker, and **Check** compares a run of the generated code with the Jjodel simulator on the stored scenarios.
+- Generation is bounded: 2000 ms and 1,000,000 characters per run.
+- Known limit: templates can be edited both in the Code panel and in the Template Editor tab. From 3.3 the tab is the only authoring surface, with several generators per metamodel.
+
+**Editor groups**
+
+- **Split Right** opens a second editor group beside the first, each with its own tab strip. A model or a metamodel can be open in two tabs at once, each with its own viewpoint, notation and colors.
+- The editor bar is shared by the canvas and the text and switches a tab between Diagram and Text. A syntax chip gathers viewpoint, notation, textual syntax and Data Manager; syntax and colors are also in the View menu.
+- Two panes share one palette, the active pane's, and the inactive pane runs no command.
+- The project dashboard opens full screen over the groups, and the groups are kept per user and project.
+
+**Abstract syntax**
+
+- The metamodel canvas has one abstract syntax notation with three node styles and their color sets. A palette of your own becomes a color set derived from one seed color.
+- **View › Show members** shows or hides the members of the classes in a tab.
+- **Hide relation** takes a reference off the diagram, and **Hide inheritance** in the context menu does the same for a generalization.
+- The View panel has a control for each view property that was reachable only from the Source tab, and a rules table on every conditional property.
+
+**Transformations**
+
+- A JjTL run reads several source models of one metamodel. The run dialog lists the included models, and the megamodel view draws one input edge per model. See [JjTL](../languages/jjtl/).
+- Called, lazy and delegating rules, an environment of bound values, and `let` that keeps its value. `forall` ranges over several variables.
+- Targets are placed inside their container through the trace, and errors name the rule and the source element.
+
+**JjEL and JjScript**
+
+- `is` follows the class hierarchy, `==` compares model objects by identity, and `and`/`or` short-circuit.
+- JjScript links M1 objects across models through `Model::instance`, records the target model as a dependency, and sets list values on attributes from array literals. `create attribute` honors its multiplicity clause.
+
+**Dashboard and help**
+
+- Dropping a `.jjodel` file on the dashboard imports it, with a report of what failed.
+- Tips and announcements: a tips browser in the Help menu, a tips card beside the Jjodie button, and **Show tips** under Settings › Notifications.
+- Large models open without an automatic layout above 500 nodes.
+
+**Fixes**
+
+- **Validate** checks the instances of the model's own metamodel. See [Validation](../user-guide/validation/).
+- Arrows keep the geometry you gave them on the metamodel canvas.
+- The Extends bar is always shown, and chips of a multi-select stay inside their box.
+- The JjEL console of Jjodie reads the active model's metamodel.
+- Unchecking composition or aggregation on a reference repaints the edge.
+
 ## v3.1, October 2026
 
 Jjodel 3.1 was released on 27 October 2026 and is live at [app.jjodel.io](https://app.jjodel.io). Models can now run: you configure a semantics once on a metamodel and run any model that conforms to it.
