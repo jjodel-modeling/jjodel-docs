@@ -1,14 +1,14 @@
-// Site banner: counts down to the 3.0 release, then announces it.
+// Site banner: counts down to the current release, then announces it.
 // To move the date or change the wording, edit RELEASE below and nothing else.
 (function () {
   var RELEASE = {
-    date: '2026-09-15T00:00:00',
+    date: '2026-12-04T00:00:00',
     before: function (days) {
       var when = days === 1 ? 'tomorrow' : 'in ' + days + ' days';
-      return 'Jjodel 3.0 lands on 15 September, ' + when +
+      return 'Jjodel 3.2 lands on 4 December, ' + when +
         '. <a href="/whats-new/">See what is coming</a>.';
     },
-    after: 'Jjodel 3.0 is out. <a href="/whats-new/">See what is new</a>.'
+    after: 'Jjodel 3.2 is out. <a href="/whats-new/">See what is new</a>.'
   };
 
   function render() {

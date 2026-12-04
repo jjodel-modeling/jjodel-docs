@@ -6,7 +6,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 // The text is replaced at runtime by public/scripts/release-banner.js, which
 // counts down to the release date and switches wording once it has passed.
 const releaseBanner = {
-	content: 'Jjodel 3.0 lands on 15 September. <a href="/whats-new/">See what is coming</a>.',
+	content: 'Jjodel 3.2 is out. <a href="/whats-new/">See what is new</a>.',
 };
 
 export const collections = {
