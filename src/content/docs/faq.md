@@ -9,7 +9,7 @@ sidebar:
 
 ### What is Jjodel?
 
-Jjodel is a cloud-native, reflective modeling platform for defining, visualizing, and evolving Domain-Specific Modeling Languages (DSLs) directly in the browser. It provides an integrated environment where metamodels, models, and viewpoints coexist and co-evolve in real time, without code generation or tool recompilation.
+Jjodel is a cloud-native, reflective modeling platform for defining, visualizing, and evolving Domain-Specific Modeling Languages (DSLs) directly in the browser. It provides an integrated environment where metamodels, models, and viewpoints coexist and co-evolve in real time, without generating or recompiling the editor.
 
 ### Who develops Jjodel?
 

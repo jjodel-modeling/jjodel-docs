@@ -21,7 +21,7 @@ JjEL is side-effect-free: expressions read data but never modify it. If you need
 |---------|---------|
 | Console (JjEL mode) | `forall c in classes : c.name` |
 | [Validation rules](../../user-guide/validation) | `self.ownedAttributes.any(a => a.isKey)` |
-| JjTL guards | `where { not isAbstract and attributes.isNotEmpty }` |
+| JjTL guards | `where not isAbstract and attributes.isNotEmpty` |
 | JjTL mappings | `tableName := name.snakeCase()` |
 | JjScript | `eval forall c in classes such that c.isAbstract : c.name` |
 

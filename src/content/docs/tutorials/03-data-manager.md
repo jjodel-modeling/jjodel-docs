@@ -22,7 +22,7 @@ The video (under three minutes) shows the creation steps at speed. Use it as a p
 
 ## Step 1: Open the Data Manager
 
-With `People` open on the canvas, open the viewpoint selector in the toolbar (it reads `ChenNotation` or `Abstract syntax`) and choose **Data manager**, the last entry. A tab named **People Instances** opens next to the model tab. You can also hover the model under **Models** in the project sidebar and click the table icon.
+With `People` open on the canvas, open the syntax chip in the editor bar (it shows the active syntax, for example `ChenNotation`) and choose **Data manager**, the last entry. A tab named **People Instances** opens next to the model tab. You can also hover the model under **Models** in the project sidebar and click the table icon.
 
 The tab has three columns. On the left, the **Model outline** shows the containment tree of the model: entities with their attributes, then the relationships. In the middle, **Metaclasses** lists the classes of `ERD` with the number of instances each one has; `NamedElement` is greyed out because it is abstract. On the right, the table for the selected metaclass. Click **Entity**: three rows, `Car`, `Person`, `Role`, with a **Referenced by** column that counts the relationships pointing at each one.
 

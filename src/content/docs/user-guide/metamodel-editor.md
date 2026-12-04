@@ -19,7 +19,7 @@ The editor is split into four areas:
 - **Tree view and properties panel** (right): the metamodel structure on top, the properties of the current selection below
 - **Status bar** (bottom): the metamodel name, its element counts, and the path of the current selection
 
-The toolbar above the canvas holds undo and redo, duplicate and delete, a rendering-style dropdown (**Structured**, **Simplified**, **Compact**, **Wireframe**, **ER**), a theme selector, layout toggles, a viewpoint selector, and zoom controls.
+The editor bar above the canvas holds undo and redo, snap to grid and **Auto layout**, delete and duplicate, **Validation rules of this metamodel**, the zoom controls, the syntax chip, the **Diagram** and **Text** switch, and **Split editor right**. The bar is shared by all editors; [Tabs and Editor Groups](../editor-groups/) describes it, together with tabs and split views. How the classes look is set from the **View** menu, see [Appearance of the abstract syntax](#appearance-of-the-abstract-syntax) below.
 
 The **Basic** / **Advanced** switch in the top bar controls how much detail the panels expose. Basic keeps the common properties visible; Advanced adds the rest.
 
@@ -102,6 +102,23 @@ In a model, that attribute then appears as a dropdown listing the literals. Beca
 ## Working with Packages
 
 Packages (`DPackage`) group classes into namespaces. A package can contain classes or other packages, which keeps large metamodels navigable.
+
+## Appearance of the abstract syntax
+
+A metamodel is always drawn in its abstract syntax, a class-diagram-like notation that the syntax chip calls **Structured**. Three settings in the **View** menu change how it looks. They belong to the tab, not to the metamodel: two tabs on the same metamodel can look different, and nothing is written into the metamodel.
+
+- **View › Style** sets the node style: **Accent bar** (white node with a colored top bar, the default), **Ink** (outline only, no fills), or **Solid** (filled header)
+- **View › Colors** sets the color set: **Blue** (the default), **Slate**, or **High contrast**. **Manage palettes…** lets you add a palette of your own with **New palette**: you pick one seed color and Jjodel derives the whole color set from it
+- **View › Show members** shows or hides the attributes, operations and literals inside the classes; the same toggle is in the syntax chip
+
+## Hiding relations and inheritance
+
+A large metamodel is easier to read when some arrows give way to labels.
+
+- **Hide relation** is a switch in the properties of a reference. The reference keeps existing, but the canvas no longer draws its arrow: it shows a cross-reference chip on the owning class instead. **Show relation**, in the context menu of the chip, brings the arrow back.
+- **Hide inheritance** is in the context menu of an inheritance arrow. The arrow becomes a chip naming the parent class. The change is permanent: undo reverses it right away, but later the only way to get the arrow back is to delete the inheritance and create it again.
+
+Both are properties of the metamodel's diagram, not of its structure: a hidden reference or inheritance still counts for models, validation and transformations.
 
 ## Tree View
 

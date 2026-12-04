@@ -38,12 +38,20 @@ The `from` and `to` headers reference metamodels loaded in the current project. 
 
 A rule on class `X` matches every instance of `X` in the source model, whether the instance is a root or sits inside another instance through a containment reference. An ER metamodel that keeps `Attribute` instances in `Entity.ownedAttributes` still lets you write a rule on `Attribute`, and the rule fires once per attribute. The `source` and `data` bindings, when you use them in expressions, cover the same set: all objects of the model, contained ones included.
 
+### Several source models
+
+A run can read more than one model of the source metamodel. In the run dialog, **Also include** adds further models of the same metamodel. The models are joined before the first pass: the rules, the trace, `resolve` and `data` see one set of objects, and a reference in one model may point into another. The `from` header still names a single metamodel, and the megamodel view draws one input edge per included model.
+
+Object ids must be unique across the included models. When two models share an id, the run stops before the first pass and reports the shared ids with the models that hold them.
+
+Available since Jjodel 3.2.
+
 ## Class mappings
 
 A class mapping specifies a correspondence between source and target classes:
 
 ```jjtl
-SourceClass -> TargetClass [multiplicity] where { guard } {
+SourceClass -> TargetClass [multiplicity] where guard {
     attributeMappings...
 }
 ```
@@ -55,10 +63,12 @@ The `->` arrow connects source to target at the class level. Everything inside t
 The `where` clause filters which source instances are transformed. The guard is a JjEL expression evaluated with the source instance as implicit context:
 
 ```jjtl
-Class -> Table where { not isAbstract and attributes.isNotEmpty } {
+Class -> Table where not isAbstract and attributes.isNotEmpty {
     ...
 }
 ```
+
+The guard takes no braces: it ends at the brace that opens the rule body. Writing `where { ... }` makes the braces the body and leaves the guard empty.
 
 Property access is unqualified: `isAbstract` refers to the source element's `isAbstract` property directly.
 
@@ -76,7 +86,7 @@ Multiplicity controls how many target instances are created per source instance:
 Multiple source classes can be combined with aliases:
 
 ```jjtl
-ClassA a, ClassB b -> MergedClass where { a.name == b.name } {
+ClassA a, ClassB b -> MergedClass where a.name == b.name {
     name := a.name
     description := b.description
 }
@@ -161,6 +171,28 @@ The `forall` construct iterates over a collection and creates one target object 
 The `such that` clause is optional, and the arrow may sit on the same line as the iterator or on the next one. The iteration variable (`a`) is bound to the source element itself, not to a reference wrapper: when `attributes` is a reference collection, each element is dereferenced before the body runs, so `a.name` reads the attribute's name. An element that names no object of the source model is iterated as is, with one warning for the collection.
 
 A `forall` written directly in a rule body, with no feature around it, still runs. The executor looks for the one reference of the target class whose type can hold the created class and stores the objects there; when the metamodel offers none or several, it falls back to a pluralized guess (`Column` into `columns`) and warns naming the guess. Write the feature explicitly to avoid the guess.
+
+### forall over several variables
+
+A `forall` can bind several variables. `forall q, r in xs` ranges both over `xs`; `forall q in xs, r in ys` gives each variable its own collection, and a later collection may use an earlier variable:
+
+```jjtl
+-> columns {
+    forall e in entities, a in e.ownedAttributes -> Column {
+        name := e.name + "_" + a.name
+    }
+}
+```
+
+The iteration is the cartesian product, first variable outermost. Without a `such that`, the pair `(a, a)` and both orders of every pair are included; excluding them is the filter's job:
+
+```jjtl
+-> ops {
+    forall q, r in requesters such that r.priority > q.priority -> Neg { ... }
+}
+```
+
+The created objects form one flat list in the feature. Unlike a one-variable `forall`, the properties of the elements are not available unqualified: write `a.name`, not `name`. Binding the same name twice in one `forall` is a parse error.
 
 ## Execution model
 
@@ -299,11 +331,11 @@ The Trace View in the Transformation Editor displays this information for each m
 
 The following limitations apply to the current implementation. They are tracked as bugs or planned features.
 
-**Multiplicity `[*]`**: an unbounded multiplicity creates exactly one target instance per source instance. The semantics of unbounded creation are still to be defined; use `forall` inside a feature to create one object per element of a collection.
+**Multiplicity**: `[*]` creates one target instance per source instance, and `[n]` or `[n..*]` creates n. To create one object per element of a collection, use `forall` inside a feature.
 
 **Dotted source attributes in the arrow form**: inside a `forall` body, `a.name -> targetAttr` does not parse. Write `targetAttr := a.name`, or use the conversion syntax `-> targetAttr : a.name`.
 
-**`.forAll(x: pred)` in expressions**: the JjEL collection method `forAll` is not recognized inside JjTL expressions, because `forall` is a JjTL keyword. Use `all(x: pred)` or a `such that` clause instead.
+**`.forAll(...)` in expressions**: JjEL has no `forAll` method; the run reports `Unknown method 'forAll'` and suggests `all`. Use `all(...)` or a `such that` clause instead.
 
 **No `resolve` for collections**: `resolve(collection, Type)` is not yet supported as a single call. Use `forall` to resolve each element individually.
 
@@ -325,12 +357,36 @@ helper formatLabel(name: String, prefix: String) -> String {
 
 Helpers are registered in the evaluation context and callable from any expression within the transformation.
 
+## Called, lazy and delegating rules
+
+The rules above are matched: each fires once for every instance of its source class. Three further kinds of rule fire only when something asks for them. They are available since Jjodel 3.2.
+
+- A **called rule** is declared with `rule name(parameters) -> Target { ... }` and called like a function in a binding. Every call creates a new target.
+- A **lazy rule** is declared with `lazy SourceClass -> Target { ... }`. It never fires in the first pass; it applies when a binding reaches an instance of its source class. When a class has several lazy rules, the one whose guard holds applies; none or more than one is an error that names the candidates.
+- A **delegating rule** replaces the target and its body with `= expression`. It creates nothing itself and yields what the expression yields. Any rule can delegate, matched ones included.
+
+`unique` in front of `rule` or `lazy` makes the rule apply once: a second call with the same arguments, or a second reach of the same source element, returns the target created the first time.
+
+```jjtl
+rule mkRef(v) -> Ref { name := v.name }
+lazy Add -> Add { left := left  right := right }
+unique lazy Const -> Const { value := value }
+lazy Var v = if envHas(v.name) then envLookup(v.name) else mkRef(v)
+Main m = m.expr
+```
+
+A called or lazy rule can carry names along through an **environment**. A parameter typed `Env` receives it; `extendEnv(names, values)` returns an extended one; `envHas(name)` tests a name; `envLookup(name)` yields the bound value as a target, and `envValue(name)` yields it as a plain value you can compute with or navigate (`envValue("s").name`).
+
+The result of a call or of `envLookup` is a target to be placed, not a value. Use it as the whole value of a binding, as an element of a list, as a branch of `if-then-else`, as an argument of a call, or in a `let`. As the operand of an operator (`envLookup(n) + "_w"`) it stops the run with an error; read the value with `envValue`, or bind it with `let` first.
+
+The target of a `unique` rule exists before its bindings run, so a cycle through `unique` rules (a state whose transition leads back to it) terminates. A cycle through other rules stops after 256 nested applications, with an error that lists the application stack.
+
 ## Interactive features
 
 JjTL supports user interaction during execution via JjModal commands:
 
 ```jjtl
-Class -> Table where { not isAbstract } {
+Class -> Table where not isAbstract {
     name := prompt('Table prefix', EString, "tbl_") + name.snakeCase()
 }
 ```
@@ -349,7 +405,7 @@ These enable semi-automated transformations where certain decisions require huma
 The `let` construct binds the result of a prompt (or any expression) to a variable, avoiding repeated dialogs:
 
 ```jjtl
-Class -> Table where { not isAbstract } {
+Class -> Table where not isAbstract {
     let $prefix = prompt('Column prefix', EString, 'col_') in {
         name  := $prefix + name.snakeCase()
         label := $prefix + name.toUpper()
@@ -357,7 +413,7 @@ Class -> Table where { not isAbstract } {
 }
 ```
 
-Variables use the `$` prefix to distinguish them from metamodel properties. Multiple bindings are comma-separated and evaluated left-to-right:
+Variables use the `$` prefix to distinguish them from metamodel properties. A `let` computes its value once, where it is bound: a called rule inside it runs once per `let`, not once per use, so two uses of the name are the same object. Multiple bindings are comma-separated and evaluated left-to-right:
 
 ```jjtl
 let $prefix = prompt('Prefix', EString, 'tbl_'),

@@ -72,6 +72,25 @@ set Person.isAbstract = true
 set Person.attributes += newAttr
 ```
 
+On a multi-valued attribute of a model instance, a list literal sets all the values at once, and `[]` empties the attribute:
+
+```jjscript
+set s.tags = ["a", "b"]
+set s.bounds = [1, 2, 3]
+set s.tags = []
+```
+
+A reference of a model instance can point to an instance of another model of the project. Qualify the target with its model's name and `::`; quote the whole target when the model's name contains a space. The other model becomes a dependency of the edited one.
+
+```jjscript
+set Scenario_0.lead = Other::p
+set Scenario_0.lead += Other::q
+set Scenario_0.lead = "My Model::pm"
+set Scenario_0.lead -= Other::p
+```
+
+The target's class must conform to the type of the reference. A bare name always means an instance of the active model; when it is not found there, the error suggests the qualified spellings.
+
 ## Inspection commands
 
 | Command | Syntax | Description |

@@ -52,14 +52,13 @@ An edge view configures the line itself:
 
 The toolbar above the canvas holds the controls that affect how the whole diagram is drawn:
 
-- **Notation mode** switches the built-in rendering: **Structured**, **Simplified**, **Compact**, **Wireframe**, or **ER**
-- **Color scheme** changes the palette
+- the **syntax chip** chooses what the tab shows: the abstract syntax, one of the viewpoints, the textual notation, or the Data manager
 - **Disable snap to grid** frees node positions from the grid
 - **Auto layout** rearranges the diagram
 - **Zoom out**, **Reset zoom to 100%**, and **Zoom in**
 - **Hide panel** takes the right rail off screen
 
-In a metamodel editor the viewpoint selector stays disabled: metamodels are always shown in abstract syntax. It becomes available on a model, where it lists the viewpoints that apply.
+A metamodel is always shown in its abstract syntax; its syntax chip toggles the members of the classes. On a model the chip lists the viewpoints that apply. Node style and colors of the abstract syntax are in the **View** menu, see [Metamodel Editor](../metamodel-editor/#appearance-of-the-abstract-syntax), and the whole editor bar is described in [Tabs and Editor Groups](../editor-groups/#the-editor-bar).
 
 :::note
 Node positions and sizes belong to the viewpoint, not to the model. Two viewpoints can place the same elements differently, and neither changes the model itself.

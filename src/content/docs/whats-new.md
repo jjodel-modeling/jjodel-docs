@@ -13,44 +13,44 @@ Projects: 3.2 saves in format 2.231 and opens projects saved by 3.0 and 3.1. An 
 
 **Models as text**
 
-- A model also opens as text, in a syntax derived from its metamodel and named after the language. The Text tab sits beside the canvas, and selection follows between the two; a click on a generated span reveals where it comes from.
+- A model also opens as text, in a syntax derived from its metamodel and named after the language. See [Models as Text](../user-guide/textual-syntax/). The Text tab sits beside the canvas, and selection follows between the two; a click on a generated span reveals where it comes from.
 - Edit the text and the model follows: the edit is compared with the model and applied, moves and reorders included. When objects are renamed or reordered, a confirm panel lists the planned pairings before anything is written.
 - The Text tab has completion, a hover card that can be pinned, outline and breadcrumb, rename, Format Document and Format Selection, and quick fixes for a misspelled keyword or an unknown reference. Validation and conformance problems show as markers, and JjEL inside the text is highlighted, checked and completed.
-- Syntax styles: C-like or Pascal/Ada, indentation, and keyword overrides per token and per block, in a Syntax form or in EBNF. Expressions can be written with operators.
+- Syntax styles: C-like, Pascal/Ada or indentation-based, and keyword overrides per token and per block, in a Syntax form or in EBNF. Expressions can be written with operators.
 - A model's text can be exported and imported as a file. Object ids travel as comments, so an imported text matches the objects it came from.
 - Text and code generation are on by default in Advanced mode; Settings › Advanced turns them off.
 
 **Code generation**
 
-- Templates over a metamodel, with bodies written as text with `${...}` holes or as JjEL expressions. The Code panel opens on a metamodel too, generating over a conforming model you choose, and a Template Editor tab offers live preview and completion.
-- The generated JavaScript runs in the browser in a locked-down worker, and **Check** compares a run of the generated code with the Jjodel simulator on the stored scenarios.
-- Generation is bounded: 2000 ms and 1,000,000 characters per run.
-- Known limit: templates can be edited both in the Code panel and in the Template Editor tab. From 3.3 the tab is the only authoring surface, with several generators per metamodel.
+- Generators made of templates over a metamodel; a metamodel can have several. The left bar lists them under **GENERATORS**, and the project dashboard imports and exports them as JSON files. See [Code Generation](../user-guide/code-generation/).
+- The Template Editor tab holds the templates of a generator: each has parameters, a type that selects the template by the class of its argument, and a body written as text with `${...}` holes or as a JjEL expression. The **Code generation** button of a model opens the tab beside the model.
+- **Preview** shows the generated text, linked to the model and to the template that wrote each span. **Run** executes the generated JavaScript in the browser, in a locked-down worker. **Check** compares a run of the generated code with the Jjodel simulator on a stored scenario.
+- Generation is bounded: 2000 ms, 1,000,000 characters and 64 nested template calls per run.
 
 **Editor groups**
 
-- **Split Right** opens a second editor group beside the first, each with its own tab strip. A model or a metamodel can be open in two tabs at once, each with its own viewpoint, notation and colors.
+- **Split editor right** opens a second editor group beside the first, each with its own tab strip. See [Tabs and Editor Groups](../user-guide/editor-groups/). A model or a metamodel can be open in two tabs at once, each with its own viewpoint, notation and colors.
 - The editor bar is shared by the canvas and the text and switches a tab between Diagram and Text. A syntax chip gathers viewpoint, notation, textual syntax and Data Manager; syntax and colors are also in the View menu.
 - Two panes share one palette, the active pane's, and the inactive pane runs no command.
 - The project dashboard opens full screen over the groups, and the groups are kept per user and project.
 
 **Abstract syntax**
 
-- The metamodel canvas has one abstract syntax notation with three node styles and their color sets. A palette of your own becomes a color set derived from one seed color.
+- The metamodel canvas has one abstract syntax notation, with three node styles (**Accent bar**, **Ink**, **Solid**) and three color sets (**Blue**, **Slate**, **High contrast**) in the View menu. A palette of your own becomes a color set derived from one seed color. See [Appearance of the abstract syntax](../user-guide/metamodel-editor/#appearance-of-the-abstract-syntax).
 - **View › Show members** shows or hides the members of the classes in a tab.
-- **Hide relation** takes a reference off the diagram, and **Hide inheritance** in the context menu does the same for a generalization.
+- **Hide relation** replaces the arrow of a reference with a chip, and **Hide inheritance** in the context menu does the same for a generalization.
 - The View panel has a control for each view property that was reachable only from the Source tab, and a rules table on every conditional property.
 
 **Transformations**
 
-- A JjTL run reads several source models of one metamodel. The run dialog lists the included models, and the megamodel view draws one input edge per model. See [JjTL](../languages/jjtl/).
-- Called, lazy and delegating rules, an environment of bound values, and `let` that keeps its value. `forall` ranges over several variables.
+- A JjTL run reads several source models of one metamodel. The run dialog lists the included models, and the megamodel view draws one input edge per model. See [Several source models](../languages/jjtl/#several-source-models).
+- Called, lazy and delegating rules, an environment of bound values, and `let` that keeps its value. `forall` ranges over several variables. See [Called, lazy and delegating rules](../languages/jjtl/#called-lazy-and-delegating-rules).
 - Targets are placed inside their container through the trace, and errors name the rule and the source element.
 
 **JjEL and JjScript**
 
 - `is` follows the class hierarchy, `==` compares model objects by identity, and `and`/`or` short-circuit.
-- JjScript links M1 objects across models through `Model::instance`, records the target model as a dependency, and sets list values on attributes from array literals. `create attribute` honors its multiplicity clause.
+- JjScript links M1 objects across models through `Model::instance` (see [Set operators](../languages/jjscript/#set-operators)), records the target model as a dependency, and sets list values on attributes from array literals. `create attribute` honors its multiplicity clause.
 
 **Dashboard and help**
 

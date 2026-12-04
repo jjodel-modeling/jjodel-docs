@@ -19,7 +19,7 @@ The sidebar gives you:
 - **All projects**: the default view, listing everything you have access to
 - **Filters**: jump straight to **Private**, **Public**, or **Collaborative** projects
 - **Favorites**: projects you starred for quick access
-- **Browse**: **Templates** to start a project from a predefined structure, and **Explore** to discover public projects from other users
+- **Browse**: **Templates** to start a project from a starter or a worked example (see [Templates](../templates/)), and **Explore** to discover public projects from other users
 - **Recently Modified**: a shortcut list of the last few projects you touched
 - **Resources**: links to **Documentation**, **Tutorials**, the **API Reference**, and the **GitHub** repository
 
