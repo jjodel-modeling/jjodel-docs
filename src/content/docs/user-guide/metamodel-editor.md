@@ -52,7 +52,7 @@ Selecting a class fills the properties panel:
 
 ### Inheritance
 
-Classes support single and multiple inheritance. A child class inherits all attributes, references, and operations of its parents. See the [JjOM reference](../../reference/jjom#dclass) for the `extends` and `extendedBy` properties behind this.
+Classes support single and multiple inheritance. A child class inherits all attributes, references, and operations of its parents. See the [JjOM reference](../../reference/jjom#core-modeling-constructs) for the `extends` and `extendedBy` properties behind this.
 
 ## Working with Attributes
 
