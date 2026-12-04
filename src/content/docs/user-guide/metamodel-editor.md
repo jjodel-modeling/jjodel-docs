@@ -107,6 +107,8 @@ Packages (`DPackage`) group classes into namespaces. A package can contain class
 
 A metamodel is always drawn in its abstract syntax, a class-diagram-like notation that the syntax chip calls **Structured**. Three settings in the **View** menu change how it looks. They belong to the tab, not to the metamodel: two tabs on the same metamodel can look different, and nothing is written into the metamodel.
 
+![The View menu with the Style submenu](./images/metamodel-editor-view-style.png)
+
 - **View › Style** sets the node style: **Accent bar** (white node with a colored top bar, the default), **Ink** (outline only, no fills), or **Solid** (filled header)
 - **View › Colors** sets the color set: **Blue** (the default), **Slate**, or **High contrast**. **Manage palettes…** lets you add a palette of your own with **New palette**: you pick one seed color and Jjodel derives the whole color set from it
 - **View › Show members** shows or hides the attributes, operations and literals inside the classes; the same toggle is in the syntax chip

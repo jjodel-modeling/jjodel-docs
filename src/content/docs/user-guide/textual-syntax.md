@@ -22,6 +22,8 @@ The textual notation and code generation share one setting: **Settings › Advan
 
 Open a model, then click **Text** in the editor bar, next to **Diagram**. The text opens in a tab of its own, named after the model and the language (`demoESM · DemoESM`). The same entry is in the syntax chip of the editor bar, under the viewpoints, labelled with the language name.
 
+![The text of a model, with the outline on the left and the bar above](./images/model-text-tab.png)
+
 The text tab has three parts:
 
 - the **outline** on the left, with the objects of the text and a filter box; **Hide the outline** in the bar removes it
@@ -84,6 +86,8 @@ The **Notation style** selector in the bar changes how the text looks without ch
 The style is stored with the metamodel, so every model of the language uses it.
 
 ### Customizing the syntax
+
+![The Syntax form at the level of the language, with the preview on the right](./images/model-text-syntax-form.png)
 
 **Syntax** in the bar opens a form over the notation, with a live preview on the right. At the level of the language you set the language name, the style, the case of class names and of literals, whether a blank line precedes a containment, which classes may appear at the top level, and the tokens that open and close a block, assign a value, end a statement and write a list.
 

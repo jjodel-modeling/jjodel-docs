@@ -20,6 +20,8 @@ A generator belongs to a metamodel, and a metamodel can have several. The projec
 
 Click a generator to open its tab, the **Template Editor**, named after the generator and the metamodel (`Default · DemoESM`). From a model, the **Code generation** button at the bottom of the canvas opens the same tab beside the model, in a second editor group.
 
+![The Template Editor of the Turnstile generator: templates on the left, the main template in the middle, the preview on the right](./images/code-generation-template-editor.png)
+
 The column on the left of the tab manages the generator:
 
 - the **Generator** selector switches between the generators of the metamodel

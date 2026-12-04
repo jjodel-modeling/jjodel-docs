@@ -32,6 +32,8 @@ The syntax chip reads the name of what the tab shows (`Structured`, `ChenNotatio
 
 ## Editor groups
 
+![A model as a diagram in the first group and as text in a second group on the right](./images/editor-groups-split.png)
+
 **Split editor right** opens a second group beside the current one, with its own tab strip, and shows the current artifact there. Drag the divider between the groups to resize them. Some actions use the second group on their own: the **Code generation** button of a model opens the generator beside it.
 
 When two groups are visible, one of them is **active**: the one you last clicked. The palette on the left serves the active pane, and the inactive pane runs no command, so a click on the palette never lands in the pane you are not working in.

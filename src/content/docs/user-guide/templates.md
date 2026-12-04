@@ -14,6 +14,8 @@ The **Templates** page, under **BROWSE** in the Dashboard's left bar, holds proj
 
 Available since Jjodel 3.1.
 
+![The Templates page with its filters and the starter projects](./images/templates-page.png)
+
 ## Finding a template
 
 Each template is a card with a preview of its metamodel, a level (**Beginner**, **Intermediate**, **Advanced**), the number of metamodels, models and viewpoints it contains, a short description and the concepts it shows. The page has:
