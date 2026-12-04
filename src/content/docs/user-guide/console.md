@@ -10,11 +10,11 @@ The Console is the interactive surface of Jjodel: a single input that speaks thr
 
 ## Accessing the Console
 
-The Console opens as a floating window over the workspace. Click the assistant icon in the status bar at the bottom of the window, or the round assistant button on the canvas.
+The Console is the Jjodie panel, docked at the right of the editor. Open it with the round **Ask Jjodie** button on the canvas.
 
-![The Console in Jjodie mode](./images/console-panel.png)
+![The Console docked at the right of the editor, after a few JjScript commands](./images/console-panel.png)
 
-Its header carries, from left to right: the AI provider in use (**Configure a provider** until you set one), the three mode chips, and a context chip naming the level and the artifact the Console is bound to, for example `M2 · metamodel_1`. The buttons on the right clear the transcript, restart the session, expand the window, and close it. The prompt itself changes with the mode, so you can always see which language you are typing.
+Its header carries the name Jjodie and a context chip naming the level and the artifact the Console is bound to, for example `M2 · metamodel_1`, with buttons to start a new conversation, open more actions, and close the panel. Under the transcript, the input carries the **Console mode** selector (Jjodie, JjScript, JjEL), a button to attach an image or a PDF, and the AI provider in use (**Configure a provider** until you set one). The prompt changes with the mode, so you can always see which language you are typing.
 
 ## Console modes
 
@@ -26,9 +26,9 @@ Its header carries, from left to right: the AI provider in use (**Configure a pr
 
 Multi-language modes are available since Jjodel 3.0.
 
-The three modes sit side by side as chips in the console header, and the active one is highlighted. Three ways to switch:
+Three ways to switch:
 
-- **Click a chip**
+- **Pick the mode** in the **Console mode** selector next to the input
 - **Cmd+J** (Ctrl+J on Windows/Linux) cycles through the modes
 - **Meta-commands** typed directly in the input: `/jjel`, `/js`, `/ask` (back to Jjodie), `/help`
 

@@ -13,7 +13,7 @@ The Transformation Editor is a dedicated environment for writing and executing J
 
 Available since Jjodel 3.0.
 
-![The Transformation Editor on a Family to Person transformation](./images/transformation-editor-overview.png)
+![The Transformation Editor on a Families to Persons transformation, with the Trace tab open after a run](./images/transformation-editor-overview.png)
 
 ## Opening the editor
 
@@ -58,6 +58,8 @@ The mapping view updates as you type: adding a class mapping or an attribute bin
 Click **Validate** to check the transformation for syntax errors. The Problems panel at the bottom shows errors and warnings. A class creation written directly in a rule body, with no enclosing feature (`-> Column { ... }` instead of `-> columns { -> Column { ... } }`), is reported here as a validation error.
 
 The **Execute Transformation** dialog asks for the source model and the name of the output model. Its **Also include** field adds further models of the same source metamodel, shown as pills, so that one run reads them all (since 3.2, see [Several source models](../../languages/jjtl#several-source-models)).
+
+![The Execute Transformation dialog: source model, Also include, and the name of the output model](./images/transformation-execute-dialog.png)
 
 Click **Execute** to run the transformation. Jjodel creates a new target model containing the transformation result: one instance per matched source instance for each rule, plus the objects created inside features, which appear in the tree view under the instance that contains them. The Output panel shows execution details and timing, and lists the warnings of the run. The executor does not stop on a warning, so read this panel when the target model is not what you expected. The warnings you will meet most often:
 

@@ -8,7 +8,7 @@ sidebar:
 
 On the canvas, model elements are drawn as **nodes** and the relationships between them as **edges**. What a node looks like is not a property of the model: it comes from the active viewpoint, so the same elements can render as boxes in one viewpoint and as something else entirely in another.
 
-![Two nodes joined by a containment edge, with two references below](./images/nodes-edges-canvas.png)
+![A Class instance joined by containment edges to its two Attribute instances](./images/nodes-edges-canvas.png)
 
 ## Nodes
 

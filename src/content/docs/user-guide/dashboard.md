@@ -30,7 +30,7 @@ The main area lists your projects as cards (or as a table, see [Grid and list vi
 You can start a new project in two equivalent ways:
 
 - Click **+ New Project** in the top-right corner of the Dashboard
-- Open the **File** menu in the top bar and select **New Project** (`⌥⌘N`)
+- Open the **File** menu in the top bar and select **New › Project**
 
 ![File menu open on the Dashboard](./images/dashboard-file-menu.png)
 

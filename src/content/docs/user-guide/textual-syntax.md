@@ -47,6 +47,10 @@ Event coin {}
 
 A block opens with the name of its class, followed by the object's name when it has one. Attributes and references are lines inside it, and contained objects are nested blocks. A reference names its target, here `Initial[0]` and `coin`.
 
+## Creating a model from text
+
+A model can also start as text. In the project's left bar, the button next to a metamodel, **New model from text**, opens an empty text tab named `New model · <metamodel>`. Type the model in the notation of the language; the bar counts the objects read so far, and **Create model** creates the model with the name in the bar.
+
 ## Editing a model from its text
 
 Type in the text and the model follows. After a pause of less than a second the text is compared with the model and the difference is applied: new objects are created, values change, objects that left the text are deleted, and moved or reordered objects keep their identity. The status in the bar says what happened:

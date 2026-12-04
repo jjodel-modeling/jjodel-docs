@@ -9,10 +9,9 @@ This guide walks you through creating a minimal but complete language workbench 
 
 ## Step 1: Create a New Project
 
-1. From the **Dashboard**, click the main menu (upper-left corner)
-2. Select **New Project**
-3. Give your project a name (e.g., `MyFirstLanguage`) and an optional description
-4. Click **Create**
+1. From the **Dashboard**, click **+ New Project** in the top-right corner (or **File › New › Project**)
+2. Give your project a name (e.g., `MyFirstLanguage`) and an optional description
+3. Click **Create Project**
 
 Your project is now visible in the Dashboard. Click on it to enter the workspace.
 
@@ -22,7 +21,7 @@ Your project is now visible in the Dashboard. Click on it to enter the workspace
 
 The metamodel defines the *abstract syntax* of your language: what kinds of elements exist and how they relate to each other.
 
-1. In the workspace, open the **Metamodel Editor**
+1. In the project dashboard, click **Create Your First Metamodel**: the Metamodel Editor opens on `metamodel_1`
 2. Create a new class called `Class`
    - Add an attribute `name` of type `EString`
 3. Create a second class called `Attribute`
@@ -71,6 +70,8 @@ Viewpoints define the *concrete syntax*: how model elements look in the graphica
 4. Define a **view** for `Association`:
    - Use a line connecting source and target classes
 5. Apply the viewpoint to your model
+
+The quickest way to a first rendering is **Derive viewpoint**: right-click the metamodel in the tree view, choose **Derive viewpoint**, keep the **Generic** notation and click **Derive**. Then pick the new viewpoint in the syntax chip of the model's editor bar. Classes are drawn as boxes with their attributes, and associations as arrows. See [Deriving a viewpoint from a metamodel](../../user-guide/viewpoints/#deriving-a-viewpoint-from-a-metamodel).
 
 Your model is now rendered as a visual class diagram.
 

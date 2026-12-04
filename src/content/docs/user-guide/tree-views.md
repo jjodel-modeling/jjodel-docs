@@ -21,7 +21,7 @@ The root is **Megamodel**. Under it:
 
 The icon in front of each name says what kind of element it is; hover it to read the label. The expanded and collapsed state of every node is saved with the project, so the tree reopens as you left it.
 
-![A model expanded to its instances](./images/tree-view-model-instances.png)
+![The tree pane: a metamodel expanded to its classes and their features](./images/tree-view-model-instances.png)
 
 ## Selecting and Opening
 

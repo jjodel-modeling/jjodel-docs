@@ -133,9 +133,9 @@ A validation viewpoint holds rules, not views. Each rule is a JjEL invariant on 
 
 This section describes what a view carries. The JSX template and the SCSS block of 1.5, described further down, are no longer interpreted: they are documented because older projects still contain them, not as a way to author a view today. For the current path see [View Designer](../view-designer/).
 
-Selecting a view opens its editor in the properties panel. The **Apply to** tab carries the settings that decide when the view fires, and the remaining tabs hold the components described below.
+Selecting a view opens its editor in the properties panel. The **Applies to** tab carries the settings that decide when the view fires, and the remaining tabs hold the components described below.
 
-![The Apply to tab of a view](./images/viewpoints-view-properties.png)
+![The Applies to tab of a view](./images/viewpoints-view-properties.png)
 
 ### Predicates
 
