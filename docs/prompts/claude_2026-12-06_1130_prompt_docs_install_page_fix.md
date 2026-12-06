@@ -2,7 +2,7 @@
 
 Prompt-ID: P-2026-12-06-1130
 Chat: Jjodel Development, 2026-12-06
-Status: da eseguire
+Status: eseguito 2026-12-06, lane docs/install-page-fix, 7be6c08; GO by the chat (docs only)
 Lane: fast (docs only, one page)
 Depends: none
 Front: maintenance
