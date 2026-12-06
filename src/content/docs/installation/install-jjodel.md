@@ -7,82 +7,93 @@ sidebar:
 
 While Jjodel is designed as a cloud-native platform accessible at [app.jjodel.io](https://app.jjodel.io), you can also run it locally for offline use, development, or research purposes.
 
-## Option 1: Docker (Recommended)
+## Option 1: Docker (recommended)
 
 Docker is the fastest way to run Jjodel locally.
 
 ### Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) installed on your machine
-- [Docker Compose](https://docs.docker.com/compose/install/) (included with Docker Desktop)
+- [Docker](https://docs.docker.com/get-docker/) installed on your machine. Docker Compose is not needed.
 
 ### Steps
 
-1. Clone the Jjodel repository:
+1. Run the pre-built image:
    ```bash
-   git clone https://github.com/jjodel-modeling/jjodel.git
-   cd jjodel
+   docker run --rm -p 3000:80 --name jjodel md2manoppello/jjodel-standalone:latest
    ```
 
-2. Start Jjodel with Docker Compose:
-   ```bash
-   docker-compose up -d
-   ```
+2. Open your browser and go to `http://localhost:3000`.
 
-3. Open your browser and navigate to `http://localhost:3000` (or the port specified in the configuration)
+3. To stop Jjodel, press `Ctrl+C` in the terminal. The container runs with `--rm`, so Docker removes it when it stops.
 
-4. To stop Jjodel:
-   ```bash
-   docker-compose down
-   ```
+### Build the image yourself
 
-<!-- TODO: verify exact Docker commands and ports with current repo -->
+If you want to build the image from the source instead of pulling it:
 
-### What's Included
+```bash
+git clone https://github.com/jjodel-modeling/jjodel-frontend.git
+cd jjodel-frontend
+docker build -t jjodel:latest .
+docker run --rm -p 3000:80 jjodel:latest
+```
 
-The Docker setup includes all Jjodel components: the web application, the backend services, and the database. It provides the same full-featured environment as the cloud version, except for shared storage and real-time cross-network synchronization.
+Then open `http://localhost:3000`.
 
-## Option 2: Build from Source
+### What's included
+
+The image is the standalone Jjodel web application, served by nginx. It has no backend and no database.
+
+On the sign-in page, choose **Offline mode** to work without an account. Jjodel then keeps your projects in the browser's local storage, so they belong to that browser and to that address (`http://localhost:3000`). The sign-in form itself still talks to the Jjodel cloud service. The **Offline mode** button appears only when you open the app through `localhost`.
+
+## Option 2: Build from source
 
 For developers who want to contribute to Jjodel or customize it.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 18 or later)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+- [Node.js](https://nodejs.org/) 22.12 or higher (the Docker build uses Node 22)
+- [npm](https://www.npmjs.com/) 10 or higher (included with Node.js)
 - [Git](https://git-scm.com/)
 
 ### Steps
 
-1. Clone the repository:
+1. Clone the repository. The application lives in its `frontend/` folder:
    ```bash
-   git clone https://github.com/jjodel-modeling/jjodel.git
-   cd jjodel
+   git clone https://github.com/jjodel-modeling/jjodel-frontend.git
+   cd jjodel-frontend/frontend
    ```
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm i
    ```
 
 3. Start the development server:
    ```bash
-   npm run dev
+   npm start
    ```
 
-4. Open your browser and navigate to the URL shown in the terminal (typically `http://localhost:5173`)
+4. Open your browser and go to `http://localhost:3000`.
 
-<!-- TODO: verify build commands with current package.json -->
+### Production build
 
-### Development Notes
+To build the application for production:
+
+```bash
+npm run build
+```
+
+The output goes to `frontend/dist/`.
+
+### Development notes
 
 - Jjodel uses **React 18 + TypeScript** with **Vite** as the bundler
 - Styling is done with **SCSS**
 - Icon library: **Bootstrap Icons** (the only permitted icon library)
 - Code editor: **Monaco Editor**
 
-For development conventions and guidelines, see the `CLAUDE.md` file in the repository root.
+For contribution details, see the README in the [jjodel-frontend repository](https://github.com/jjodel-modeling/jjodel-frontend) on GitHub.
 
 :::caution[Local vs Cloud]
-The local installation does not include cloud storage or real-time collaboration features. Projects created locally are stored on your machine and are not accessible from [app.jjodel.io](https://app.jjodel.io).
+The local installation does not include cloud storage or real-time collaboration features. Projects you create in Offline mode are stored in your browser and are not accessible from [app.jjodel.io](https://app.jjodel.io).
 :::

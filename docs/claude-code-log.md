@@ -4,6 +4,14 @@ Newest-first per day: a new entry goes right under this line. Never append at th
 Log locale di questo repo, distinto da `docs/claude-code-log.md` di `jjodel` (E1 del
 2026-09-03 14:55: la traccia harness di `jjodel-docs` resta in `jjodel-docs`).
 
+## 2026-12-06: docs: pagina di installazione locale riscritta su jjodel-frontend (P-2026-12-06-1130)
+
+**Prompt**: correggere `installation/install-jjodel`: l'URL di clone (`jjodel-modeling/jjodel.git`) non esiste, e la pagina descriveva Docker Compose e `npm run dev` che il repository non ha
+**File toccati**: src/content/docs/installation/install-jjodel.md, docs/discovery/discovery_2026-12-06_install_page.md, docs/claude-code-log.md
+**Esito**: ✅ completato su `docs/install-page-fix`, non pushato; `npm run build` exit 0 (50 pagine); i grep di gate (`jjodel-modeling/jjodel.git`, `5173`, `docker-compose`, `CLAUDE.md`) non trovano nulla
+**Note**: verificato su `jjodel-frontend@cb1e0ec` da clone shallow in `/tmp`. `npm i` semplice funziona (niente `--legacy-peer-deps`), `npm start` stampa `http://localhost:3000/`, provati con Node 22.23.3. README chiede Node 22.12+, il Dockerfile usa `node:22-alpine`: nessun conflitto. Immagine `md2manoppello/jjodel-standalone:latest` presente su Docker Hub. Non eseguiti `docker run` e `docker build`: il daemon Docker non era attivo (comandi presi dal README e dal Dockerfile letto). Scoperta che cambia il testo: la build standalone mostra un login che parla col servizio cloud; i progetti stanno in `localStorage` solo scegliendo "Offline mode" (pulsante visibile solo su `localhost`), letto dal sorgente, non provato in un browser. Fuori scope segnalati nel discovery: il README di jjodel-frontend ha lo stesso URL `MDEGroup/jjodel.git` e `npm run dev` punta a un `docker-compose.dev.yml` inesistente
+**Nome del documento prompt**: 2026-12-06 11:30
+
 ## 2026-11-19: docs(#221): JjEL reference e spiegazione delle regole di validazione
 
 **Prompt**: sistemare la documentazione di JjEL come da issue jjodel-frontend #221 («Enhance JjEL documentation + Validation rules explanations», solo titolo)
