@@ -2,7 +2,7 @@
 
 Prompt-ID: P-2026-12-06-1130
 Chat: Jjodel Development, 2026-12-06
-Status: to run
+Status: da eseguire
 Lane: fast (docs only, one page)
 Depends: none
 Request: none (reported from another chat; the user's words are not kept here)
