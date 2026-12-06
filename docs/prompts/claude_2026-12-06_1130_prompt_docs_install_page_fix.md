@@ -5,6 +5,7 @@ Chat: Jjodel Development, 2026-12-06
 Status: da eseguire
 Lane: fast (docs only, one page)
 Depends: none
+Front: maintenance
 Request: none (reported from another chat; the user's words are not kept here)
 
 ## COSA
